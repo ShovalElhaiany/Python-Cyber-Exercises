@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>7‑Day Weather Forecast</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center">
+    <div class="col-12 col-md-8 col-lg-5">
+
+      <div class="card rounded-5 shadow-lg border-0" style="background: linear-gradient(120deg, #e0f7fa 70%, #fffde7 100%);">
+        <div class="card-body px-5 py-4">
+
+          <h1 class="card-title text-center mb-4 fw-bold text-success">
+            <i class="bi bi-cloud-sun-fill me-2 text-warning"></i>
+            7‑Day Weather Forecast
+          </h1>
+
+          {% with msgs = get_flashed_messages() %}
+            {% if msgs %}
+              <div class="mb-4">
+                {% for m in msgs %}
+                  <div class="alert alert-warning alert-dismissible fade show rounded-4" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ m }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          <form method="post" autocomplete="off">
+            <div class="mb-3">
+              <label for="loc" class="form-label fw-semibold">City / Country:</label>
+              <input type="text" id="loc" name="location" class="form-control form-control-lg rounded-pill shadow-sm" required placeholder="e.g. Tel Aviv, Israel">
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-success btn-lg rounded-pill px-5 shadow-sm">
+                <i class="bi bi-search me-2"></i>Show Forecast
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
